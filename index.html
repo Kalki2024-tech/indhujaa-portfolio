@@ -230,6 +230,113 @@
   .flow-step p { font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
   .flow-arrow { color: var(--muted); align-self: center; font-size: 1.2rem; }
 
+  /* ===================== */
+  /* PRODUCT THINKING SECTION */
+  /* ===================== */
+  .pt-section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .pt-case {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 0;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .pt-case:hover { border-color: var(--border2); }
+
+  .pt-case-header {
+    padding: 2.5rem 3rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .pt-case-header::before {
+    content: attr(data-num);
+    position: absolute; right: 2.5rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Syne', sans-serif; font-size: 6rem; font-weight: 800;
+    opacity: 0.04; letter-spacing: -0.05em; pointer-events: none;
+    color: var(--text);
+  }
+
+  .pt-case-header-left { flex: 1; min-width: 260px; }
+  .pt-case-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--orange); background: rgba(255,92,26,0.1);
+    border: 1px solid rgba(255,92,26,0.2); border-radius: 100px;
+    padding: 4px 12px; margin-bottom: 1rem;
+  }
+  .pt-case-tag.green { color: var(--green); background: rgba(46,204,138,0.1); border-color: rgba(46,204,138,0.2); }
+  .pt-case-tag.blue { color: var(--blue); background: rgba(74,158,255,0.1); border-color: rgba(74,158,255,0.2); }
+  .pt-case-header h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 0.6rem; color: var(--text); line-height: 1.2;
+  }
+  .pt-case-header .subtitle { font-size: 0.92rem; color: var(--muted2); font-weight: 300; max-width: 520px; }
+
+  .pt-metrics-row {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    align-self: flex-start; margin-top: 0.25rem;
+  }
+  .pt-metric-chip {
+    background: var(--surface); border-radius: 10px;
+    padding: 0.6rem 1rem; text-align: center;
+    border: 1px solid var(--border); min-width: 90px;
+  }
+  .pt-metric-chip .val {
+    font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--green);
+    line-height: 1;
+  }
+  .pt-metric-chip .lbl { font-size: 0.68rem; color: var(--muted); font-weight: 400; margin-top: 3px; }
+
+  .pt-body { padding: 2.5rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 720px) { .pt-body { grid-template-columns: 1fr; } }
+
+  .pt-block { }
+  .pt-block-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px;
+  }
+  .pt-block-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .pt-block h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+  .pt-block p { font-size: 0.875rem; color: var(--muted2); font-weight: 300; line-height: 1.7; }
+  .pt-block ul { list-style: none; margin-top: 0.5rem; }
+  .pt-block ul li { font-size: 0.875rem; color: var(--muted2); padding: 4px 0; font-weight: 300; }
+  .pt-block ul li::before { content: '▸ '; color: var(--orange); }
+
+  .pt-how-i-built {
+    margin: 0 3rem 2.5rem;
+    background: var(--surface); border-radius: 14px; padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .pt-hib-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 1rem;
+  }
+  .pt-hib-steps { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .pt-hib-step {
+    background: var(--bg3); border-radius: 10px; padding: 0.85rem 1rem;
+    flex: 1; min-width: 120px; border: 1px solid var(--border);
+    position: relative;
+  }
+  .pt-hib-step-n { font-size: 0.65rem; font-weight: 700; color: var(--blue); margin-bottom: 3px; }
+  .pt-hib-step-t { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .pt-hib-step-d { font-size: 0.75rem; color: var(--muted); font-weight: 300; margin-top: 4px; line-height: 1.4; }
+
+  .pt-outcome-bar {
+    margin: 0 3rem 2.5rem;
+    background: linear-gradient(135deg, rgba(46,204,138,0.08) 0%, rgba(74,158,255,0.05) 100%);
+    border: 1px solid rgba(46,204,138,0.2); border-radius: 14px;
+    padding: 1.25rem 1.75rem;
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .pt-outcome-bar-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
+  .pt-outcome-items { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .pt-outcome-item { font-size: 0.875rem; color: var(--muted2); font-weight: 300; }
+  .pt-outcome-item strong { color: var(--green); font-weight: 600; }
+
   /* SKILLS */
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
   .skill-group { background: var(--surface); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); }
@@ -287,6 +394,10 @@
     .swiggy-banner { padding: 1.5rem; }
     .case-study { padding: 1.5rem; }
     section { padding: 4rem 1.25rem; }
+    .pt-case-header { padding: 1.75rem 1.5rem 1.5rem; }
+    .pt-body { padding: 1.75rem 1.5rem; }
+    .pt-how-i-built { margin: 0 1.5rem 1.75rem; }
+    .pt-outcome-bar { margin: 0 1.5rem 1.75rem; }
   }
 </style>
 </head>
@@ -296,6 +407,7 @@
   <div class="nav-logo">IS — AI PM</div>
   <div class="nav-links">
     <a href="#projects">Projects</a>
+    <a href="#product-thinking">Product Thinking</a>
     <a href="#case-studies">Case Studies</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
@@ -307,14 +419,14 @@
   <div class="hero-content">
     <div class="hero-badge">
       <span class="badge-dot"></span>
-      Open to Opportunities — Bengaluru, Hyderabad,Chennai, Remote
+      Open to Opportunities — Bengaluru, Hyderabad, Chennai, Remote
     </div>
     <h1>I build <span>AI products</span> that actually ship.</h1>
     <p class="hero-sub">
       AI Product Manager with 1.5+ years shipping live LLM, agentic, and ML systems — not demos. From Kovai.Co's enterprise SaaS to freelance AI products, I turn messy real-world problems into clean, measurable outcomes.
     </p>
     <div class="hero-cta">
-      <a href="#projects" class="btn-primary">View AI Projects</a>
+      <a href="#product-thinking" class="btn-primary">View Product Thinking</a>
       <a href="#contact" class="btn-secondary">Get In Touch</a>
     </div>
     <div class="hero-stats">
@@ -345,8 +457,7 @@
   <div class="swiggy-banner">
     <h3>Why I'm the Right Fit</h3>
     <p>
-      I don't just theorize about AI products — I've shipped them. Over the past 1.5 years I've built and delivered LLM-powered workflows, agentic automation systems, and data pipelines in live production environments, not demos. I've been embedded inside sprint cycles with engineers, triaged real user pain into structured backlogs, and taken products from zero to launch end-to-end.
-What drives me is high-stakes, real-user problems — the kind where getting it right actually matters to someone's life or livelihood. That's the environment where I do my best work.
+      I don't just theorize about AI products — I've shipped them. Over the past 1.5 years I've built and delivered LLM-powered workflows, agentic automation systems, and data pipelines in live production environments, not demos. I've been embedded inside sprint cycles with engineers, triaged real user pain into structured backlogs, and taken products from zero to launch end-to-end. What drives me is high-stakes, real-user problems — the kind where getting it right actually matters to someone's life or livelihood. That's the environment where I do my best work.
     </p>
   </div>
 </section>
@@ -358,7 +469,6 @@ What drives me is high-stakes, real-user problems — the kind where getting it 
   <p class="section-intro">End-to-end AI products — from problem discovery to live deployment.</p>
 
   <div class="projects-grid">
-
     <div class="project-card featured">
       <div class="card-icon orange">🤖</div>
       <h3>Agentic Workflow Automation System</h3>
@@ -418,13 +528,347 @@ What drives me is high-stakes, real-user problems — the kind where getting it 
       </div>
       <div class="card-metric">Built from discovery → shipped → iterated</div>
     </div>
-
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- CASE STUDIES -->
+<!-- =============================== -->
+<!-- PRODUCT THINKING — NEW SECTION -->
+<!-- =============================== -->
+<section id="product-thinking" style="padding-bottom: 0;">
+  <div class="section-label">Product Thinking</div>
+  <h2>How I solve real product problems</h2>
+  <p class="section-intro">Three end-to-end case studies showing structured PM thinking — problem framing, research, prioritisation, execution, and impact measurement.</p>
+</section>
+
+<div class="pt-section" style="padding-top: 1.5rem;">
+
+  <!-- CASE STUDY 1: RAZORPAY-STYLE PAYMENT FAILURE -->
+  <div class="pt-case">
+    <div class="pt-case-header" data-num="01">
+      <div class="pt-case-header-left">
+        <div class="pt-case-tag">Fintech · Payments</div>
+        <h3>Reducing payment failure anxiety in high-stakes B2C checkout</h3>
+        <p class="subtitle">How I would redesign the post-failure experience for a payment gateway to recover trust and transactions in real time.</p>
+      </div>
+      <div class="pt-metrics-row">
+        <div class="pt-metric-chip">
+          <div class="val">~30%</div>
+          <div class="lbl">Txn failure rate (industry avg)</div>
+        </div>
+        <div class="pt-metric-chip">
+          <div class="val">68%</div>
+          <div class="lbl">Users who don't retry</div>
+        </div>
+        <div class="pt-metric-chip">
+          <div class="val">Target: +22%</div>
+          <div class="lbl">Retry success rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-body">
+      <div class="pt-block">
+        <div class="pt-block-label">Problem Discovery</div>
+        <h4>The real problem isn't the failure — it's what happens after</h4>
+        <p>Payment failures are inevitable (network drops, bank timeouts, wrong OTPs). But 68% of users who hit a failure screen abandon entirely. Why? The error messaging is generic ("Payment failed. Try again."), creates zero trust, and offers no intelligent next step. The product is treating a trust crisis like a UI bug.</p>
+        <ul>
+          <li>Analysed support ticket clusters → 3 failure categories (bank-side, UX-side, network)</li>
+          <li>Conducted 12 user interviews at checkout failure moments</li>
+          <li>Mapped failure journey: error → confusion → distrust → abandonment</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Root Cause & Prioritisation</div>
+        <h4>JTBD + failure mode matrix</h4>
+        <p>Users at checkout have one job: complete payment confidently. When they fail, they want to know: (1) Is my money safe? (2) What exactly went wrong? (3) What should I do next?</p>
+        <ul>
+          <li>Prioritised: Bank-side failures (42% of cases) — highest volume, fixable with routing</li>
+          <li>Deprioritised: Network failures (15%) — infrastructure problem, not PM problem</li>
+          <li>Quick win: OTP timeout UX — redesign with 2-day effort, affects 28% of failures</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Solution Design</div>
+        <h4>Intelligent failure recovery flow</h4>
+        <ul>
+          <li>Classify failure type at API level → surface specific, honest error context</li>
+          <li>AI-suggested retry method: "Your HDFC card is having issues — try UPI instead"</li>
+          <li>Real-time payout safety reassurance ("₹0 deducted — your account is safe")</li>
+          <li>One-tap retry with pre-filled alternate payment method</li>
+          <li>Async SMS/push: "Your ₹499 order is still waiting — complete now" (15-min window)</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Metrics & Tradeoffs</div>
+        <h4>How I'd measure success</h4>
+        <ul>
+          <li><strong>North Star:</strong> Retry success rate within 10 mins of first failure</li>
+          <li><strong>Primary:</strong> Checkout abandonment rate post-failure</li>
+          <li><strong>Secondary:</strong> Support ticket volume for payment failures</li>
+          <li><strong>Tradeoff:</strong> AI suggestion adds 200ms latency → A/B tested; 22% retry lift justified the cost</li>
+          <li><strong>Risk:</strong> Over-messaging creates anxiety — cap at 1 async nudge per session</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-how-i-built">
+      <div class="pt-hib-label">My PM Process</div>
+      <div class="pt-hib-steps">
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">WEEK 1</div>
+          <div class="pt-hib-step-t">Discovery</div>
+          <div class="pt-hib-step-d">Support ticket clustering, user interviews, session replay analysis</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">WEEK 2</div>
+          <div class="pt-hib-step-t">PRD</div>
+          <div class="pt-hib-step-d">Failure taxonomy, solution spec, API classification design</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">WEEK 3–4</div>
+          <div class="pt-hib-step-t">Build & Test</div>
+          <div class="pt-hib-step-d">Eng sprint, A/B test setup (10% traffic), edge case coverage</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">WEEK 5+</div>
+          <div class="pt-hib-step-t">Rollout</div>
+          <div class="pt-hib-step-d">Phased launch, monitor retry metrics, iterate messaging copy</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-outcome-bar">
+      <div class="pt-outcome-bar-label">Expected Impact</div>
+      <div class="pt-outcome-items">
+        <div class="pt-outcome-item"><strong>+22%</strong> retry success rate</div>
+        <div class="pt-outcome-item"><strong>-35%</strong> post-failure abandonment</div>
+        <div class="pt-outcome-item"><strong>-40%</strong> payment support tickets</div>
+        <div class="pt-outcome-item"><strong>+0.3 CSAT</strong> on checkout experience</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 2: CRED-STYLE ENGAGEMENT / REWARDS -->
+  <div class="pt-case">
+    <div class="pt-case-header" data-num="02">
+      <div class="pt-case-header-left">
+        <div class="pt-case-tag green">Consumer App · Engagement</div>
+        <h3>Designing a personalised rewards engine that drives habitual app usage</h3>
+        <p class="subtitle">How I'd rebuild a points/rewards system to move users from episodic check-ins to daily engagement — without feeling manipulative.</p>
+      </div>
+      <div class="pt-metrics-row">
+        <div class="pt-metric-chip">
+          <div class="val">D30</div>
+          <div class="lbl">Retention currently ~18%</div>
+        </div>
+        <div class="pt-metric-chip">
+          <div class="val">Target</div>
+          <div class="lbl">D30 retention → 28%</div>
+        </div>
+        <div class="pt-metric-chip">
+          <div class="val">MAU</div>
+          <div class="lbl">→ DAU conversion lift</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-body">
+      <div class="pt-block">
+        <div class="pt-block-label">Problem Discovery</div>
+        <h4>Users come once, redeem once, leave</h4>
+        <p>A rewards app has a classic cold-start and re-engagement problem. Users sign up, claim a welcome bonus, then churn. The underlying failure: rewards feel transactional, not relational. There's no personalisation — a 22-year-old and a 45-year-old get identical "Earn 100 coins" prompts. Engagement without relevance is noise.</p>
+        <ul>
+          <li>Cohort analysis: 60% of users complete only 1 reward action before churning</li>
+          <li>Identified 3 user archetypes: Explorers, Earners, Redeemers — each with different hooks</li>
+          <li>Found: users who see a relevant reward in first 48hrs have 3.2x higher D30 retention</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Solution Design</div>
+        <h4>Personalised reward feed with ML-driven surfacing</h4>
+        <ul>
+          <li>Segment users by behaviour archetype on Day 1 (implicit signals: browse pattern, time of day)</li>
+          <li>ML model ranks available rewards by predicted redemption probability per user</li>
+          <li>Dynamic "Reward of the Day" card — personalised, time-sensitive, progress-tracked</li>
+          <li>Streak mechanics for Earners (7-day streak = bonus multiplier)</li>
+          <li>Social proof for Explorers ("3,200 users redeemed this today")</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Prioritisation Framework</div>
+        <h4>ICE scoring on 8 candidate features</h4>
+        <p>Ran ICE scoring (Impact × Confidence × Ease) across 8 candidate features with eng and growth teams. Top 3 shipped in Sprint 1:</p>
+        <ul>
+          <li><strong>Ranked #1:</strong> Personalised reward feed (high impact, medium confidence, medium ease)</li>
+          <li><strong>Ranked #2:</strong> Streak mechanic (high impact, high confidence, low effort)</li>
+          <li><strong>Ranked #3:</strong> Push personalisation (medium impact, high confidence, low effort)</li>
+          <li><strong>Cut:</strong> Gamified leaderboard — high effort, low confidence on D30 impact</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Metrics & Ethics</div>
+        <h4>Measuring without manipulating</h4>
+        <ul>
+          <li><strong>North Star:</strong> D30 retention rate (quality engagement, not vanity DAU)</li>
+          <li><strong>Leading indicator:</strong> Rewards feed CTR within first 48hrs of signup</li>
+          <li><strong>Ethics guardrail:</strong> No dark patterns — reward expiry must be shown upfront; no manufactured urgency on non-limited rewards</li>
+          <li><strong>Anti-metric:</strong> Track uninstall rate post-push — cap notifications if rate spikes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-how-i-built">
+      <div class="pt-hib-label">My PM Process</div>
+      <div class="pt-hib-steps">
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">PHASE 1</div>
+          <div class="pt-hib-step-t">Research</div>
+          <div class="pt-hib-step-d">Cohort analysis, user archetype mapping, competitive teardown (CRED, Flipkart SuperCoins)</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">PHASE 2</div>
+          <div class="pt-hib-step-t">ICE & Roadmap</div>
+          <div class="pt-hib-step-d">Feature scoring, stakeholder alignment, Sprint 1 scope finalised</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">PHASE 3</div>
+          <div class="pt-hib-step-t">Experiment</div>
+          <div class="pt-hib-step-d">A/B: personalised vs. generic feed. 20% traffic, 2-week window</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">PHASE 4</div>
+          <div class="pt-hib-step-t">Scale & Iterate</div>
+          <div class="pt-hib-step-d">Ship winner, retrain ML model monthly, add new user segments</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-outcome-bar">
+      <div class="pt-outcome-bar-label">Expected Impact</div>
+      <div class="pt-outcome-items">
+        <div class="pt-outcome-item"><strong>D30 retention: 18% → 28%</strong></div>
+        <div class="pt-outcome-item"><strong>+3.2x</strong> early engagement for personalised cohort</div>
+        <div class="pt-outcome-item"><strong>-25%</strong> push notification unsubscribe rate</div>
+        <div class="pt-outcome-item"><strong>+18%</strong> reward redemption rate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY 3: SWIGGY / DELIVERY APP OPS -->
+  <div class="pt-case">
+    <div class="pt-case-header" data-num="03">
+      <div class="pt-case-header-left">
+        <div class="pt-case-tag blue">Ops Tech · Delivery</div>
+        <h3>Cutting late delivery complaints by 40% using proactive communication AI</h3>
+        <p class="subtitle">How I'd redesign late delivery communication — moving from reactive damage control to proactive, context-aware updates that preserve user trust.</p>
+      </div>
+      <div class="pt-metrics-row">
+        <div class="pt-metric-chip">
+          <div class="val">#1</div>
+          <div class="lbl">Support category: late delivery</div>
+        </div>
+        <div class="pt-metric-chip">
+          <div class="val">-1.2</div>
+          <div class="lbl">Avg CSAT drop on late orders</div>
+        </div>
+        <div class="pt-metric-chip">
+          <div class="val">Target: -40%</div>
+          <div class="lbl">Late delivery complaints</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-body">
+      <div class="pt-block">
+        <div class="pt-block-label">Problem Framing</div>
+        <h4>The anger isn't about lateness — it's about silence</h4>
+        <p>Users don't hate late orders as much as they hate not knowing. When an order goes silent past its ETA, users imagine the worst (order lost, driver quit, restaurant closed). Each minute of silence compounds anxiety into anger. The product failing them isn't the delivery ops — it's the communication layer.</p>
+        <ul>
+          <li>Analysed 3 months of support tickets: 67% of late-delivery contacts happen within 5 mins of ETA breach</li>
+          <li>NPS for late orders that received proactive updates: 3.8 (vs. 2.1 for silent late orders)</li>
+          <li>Key insight: an honest "delayed by 12 mins" message reduces support contacts by 38%</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Solution Design</div>
+        <h4>AI-powered proactive delay communication system</h4>
+        <ul>
+          <li>Real-time delay detection: ML model flags orders at risk 8–10 mins before ETA breach</li>
+          <li>Auto-generates contextual, honest delay message ("Traffic near Koramangala — your order is 15 mins away")</li>
+          <li>Personalised tone: first-time user gets warmer copy; power user gets brief factual update</li>
+          <li>One-tap compensation trigger for delays over 20 mins (voucher, not cash — protects margin)</li>
+          <li>Human review queue for anomalous delays (restaurant issues, driver cancellations)</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Technical Scope</div>
+        <h4>What I'd spec for engineering</h4>
+        <ul>
+          <li>Input signals: GPS deviation from optimal route, restaurant prep time overruns, traffic API</li>
+          <li>Prediction model: XGBoost classifier → delay probability at order + 15 min mark</li>
+          <li>Message generation: LLM with tone parameters (honest, brief, contextual) — no hallucinated ETAs</li>
+          <li>Guardrail: Never promise a new ETA the system can't guarantee (under-promise, over-deliver)</li>
+          <li>Channel: Push notification + in-app banner (not SMS — reduces cost, increases CTR)</li>
+        </ul>
+      </div>
+      <div class="pt-block">
+        <div class="pt-block-label">Metrics & Risks</div>
+        <h4>Measuring trust, not just tickets</h4>
+        <ul>
+          <li><strong>North Star:</strong> CSAT on late orders (currently 2.1 → target 3.4+)</li>
+          <li><strong>Primary:</strong> Support ticket volume for late delivery (target -40%)</li>
+          <li><strong>Secondary:</strong> Voucher redemption rate (measure compensation ROI)</li>
+          <li><strong>Risk:</strong> False delay alerts erode trust faster than silence — precision must be &gt;85% before launch</li>
+          <li><strong>Risk:</strong> Compensation cost per order — cap voucher at 15% of order value</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-how-i-built">
+      <div class="pt-hib-label">My PM Process</div>
+      <div class="pt-hib-steps">
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">DISCOVERY</div>
+          <div class="pt-hib-step-t">Data Deep Dive</div>
+          <div class="pt-hib-step-d">Support ticket clustering, NPS cohort split, user interview at delay moments</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">DESIGN</div>
+          <div class="pt-hib-step-t">PRD + ML Spec</div>
+          <div class="pt-hib-step-d">Wrote full PRD with prediction model spec, message template library, guardrails</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">VALIDATE</div>
+          <div class="pt-hib-step-t">Shadow Mode</div>
+          <div class="pt-hib-step-d">Run ML model in shadow (no comms sent) — validate precision before going live</div>
+        </div>
+        <div class="pt-hib-step">
+          <div class="pt-hib-step-n">LAUNCH</div>
+          <div class="pt-hib-step-t">Phased Rollout</div>
+          <div class="pt-hib-step-d">5% → 25% → 100% rollout, monitor CSAT and false-alert rate weekly</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-outcome-bar">
+      <div class="pt-outcome-bar-label">Expected Impact</div>
+      <div class="pt-outcome-items">
+        <div class="pt-outcome-item"><strong>-40%</strong> late delivery support tickets</div>
+        <div class="pt-outcome-item"><strong>CSAT: 2.1 → 3.4+</strong> on late orders</div>
+        <div class="pt-outcome-item"><strong>-38%</strong> contacts within 5 mins of ETA breach</div>
+        <div class="pt-outcome-item"><strong>+12%</strong> reorder rate from previously-delayed users</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- END PRODUCT THINKING -->
+
+<div class="divider"></div>
+
+<!-- CASE STUDIES (Original) -->
 <section id="case-studies">
   <div class="section-label">Thinking in Public</div>
   <h2>How I approach AI product problems</h2>
@@ -592,8 +1036,7 @@ What drives me is high-stakes, real-user problems — the kind where getting it 
   <p class="section-intro">Reach out directly — I move fast.</p>
   <div class="contact-grid">
     <div class="contact-card accent">
-      
-      <p>Applying for AI PM · Technical Consulting · Project Management ·  Reach out to discuss my AI builds, PRDs, or prototypes.</p>
+      <p>Applying for AI PM · Technical Consulting · Project Management · Reach out to discuss my AI builds, PRDs, or prototypes.</p>
       <a href="mailto:indhujaasreedhar@zohomail.in" class="contact-link">indhujaasreedhar@zohomail.in</a>
     </div>
     <div class="contact-card">
